@@ -10,8 +10,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -29,6 +31,16 @@ class GlobalExceptionHandlerTest {
     static class StubController {
         @PostMapping("/rooms")
         String create(@Valid @RequestBody CreateRoomRequest req) {
+            return "ok";
+        }
+
+        @PostMapping("/callback")
+        String callback(@RequestHeader("X-Callback-Secret") String secret) {
+            return "ok";
+        }
+
+        @GetMapping("/rooms/{id}")
+        String room(@PathVariable Long id) {
             return "ok";
         }
 
@@ -73,6 +85,22 @@ class GlobalExceptionHandlerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false))
                 .andExpect(jsonPath("$.message").value("최대 인원은 1명 이상이어야 합니다."));
+    }
+
+    @Test
+    void 필수_헤더가_없으면_400이다() throws Exception {
+        mvc.perform(post("/callback"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.message").value("요청 형식이 올바르지 않습니다."));
+    }
+
+    @Test
+    void 경로_값의_타입이_맞지_않으면_400이다() throws Exception {
+        mvc.perform(get("/rooms/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.message").value("요청 형식이 올바르지 않습니다."));
     }
 
     @Test
