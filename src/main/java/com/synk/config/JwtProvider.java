@@ -69,6 +69,12 @@ public class JwtProvider {
         return Long.parseLong(claims.getSubject());
     }
 
+    // API·WebSocket 인증에 쓸 수 있는 토큰인지 검사한다. (유효한 토큰 중 리프레시 토큰은 제외)
+    // type 클레임이 없는 예전 액세스 토큰은 계속 허용해 기존 로그인이 풀리지 않게 한다.
+    public boolean isValidAccessToken(String token) {
+        return validateToken(token) && !isRefreshToken(token);
+    }
+
     public boolean validateToken(String token) {
         try {
             Jwts.parser()

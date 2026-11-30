@@ -30,7 +30,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             IOException {
         String token = resolveToken(request);
 
-        if (token != null && jwtProvider.validateToken(token)) {
+        if (token != null && jwtProvider.isValidAccessToken(token)) {
             Long userId = jwtProvider.getUserId(token);
             UserDetails userDetails = User.withUsername(String.valueOf(userId))
                     .password("")
