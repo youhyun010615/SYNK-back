@@ -1,5 +1,7 @@
 package com.synk.service;
 
+import com.synk.global.exception.CustomException;
+import com.synk.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -40,7 +42,11 @@ public class UploadService {
 
     public Map<String, String> generatePresignedUrl(String filename, String type) {
         String ext = filename.contains(".") ? filename.substring(filename.lastIndexOf(".")).toLowerCase() : ".mp4";
-        String contentType = CONTENT_TYPES.getOrDefault(ext, "application/octet-stream");
+        // 허용한 확장자만 발급한다. (임의 형식·경로 문자가 섞인 확장자가 S3 key 로 들어가지 않게)
+        String contentType = CONTENT_TYPES.get(ext);
+        if (contentType == null) {
+            throw new CustomException(ErrorCode.INVALID_REQUEST);
+        }
         String folder = FOLDER_MAP.getOrDefault(type, "videos/");
         String key = folder + UUID.randomUUID() + ext;
 
