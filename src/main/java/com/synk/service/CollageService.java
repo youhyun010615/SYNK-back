@@ -17,6 +17,7 @@ import com.synk.repository.MissionRepository;
 import com.synk.repository.RoomMemberRepository;
 import com.synk.repository.RoomRepository;
 import com.synk.repository.SubmissionRepository;
+import com.synk.util.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -192,6 +193,7 @@ public class CollageService {
         com.synk.entity.Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new CustomException(ErrorCode.ROOM_NOT_FOUND));
         List<com.synk.entity.RoomMember> members = roomMemberRepository.findByRoom(room);
+        validateMember(members);
         return collageRepository.findByRoomAndMission_Date(room, date).stream()
                 .map(collage -> {
                     List<Submission> submissions = submissionRepository.findByMission(collage.getMission());
@@ -204,10 +206,21 @@ public class CollageService {
     public CollageResponse getCollageByMission(Long missionId) {
         Mission mission = missionRepository.findById(missionId)
                 .orElseThrow(() -> new CustomException(ErrorCode.MISSION_NOT_FOUND));
+        List<com.synk.entity.RoomMember> members = roomMemberRepository.findByRoom(mission.getRoom());
+        validateMember(members);
         Collage collage = collageRepository.findByMission(mission)
                 .orElseThrow(() -> new CustomException(ErrorCode.INVALID_REQUEST));
-        List<com.synk.entity.RoomMember> members = roomMemberRepository.findByRoom(mission.getRoom());
         List<Submission> submissions = submissionRepository.findByMission(mission);
         return CollageResponse.from(collage, members, submissions);
+    }
+
+    // 콜라주는 그 방의 멤버만 볼 수 있다. (앨범·SYNKLOG 조회와 같은 기준)
+    private void validateMember(List<com.synk.entity.RoomMember> members) {
+        Long userId = SecurityUtil.getCurrentUserId();
+        boolean isMember = members.stream()
+                .anyMatch(m -> m.getUser() != null && userId.equals(m.getUser().getId()));
+        if (!isMember) {
+            throw new CustomException(ErrorCode.ROOM_ACCESS_DENIED);
+        }
     }
 }
