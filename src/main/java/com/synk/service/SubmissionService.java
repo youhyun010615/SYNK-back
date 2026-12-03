@@ -129,6 +129,7 @@ public class SubmissionService {
         Mission mission = missionRepository.findById(missionId)
                 .orElseThrow(() -> new
                         CustomException(ErrorCode.MISSION_NOT_FOUND));
+        validateMember(getUser(), mission.getRoom());
 
         List<Submission> submissions =
                 submissionRepository.findByMission(mission);
@@ -149,8 +150,16 @@ public class SubmissionService {
                 submissionRepository.findById(submissionId)
                         .orElseThrow(() -> new
                                 CustomException(ErrorCode.SUBMISSION_NOT_FOUND));
+        validateMember(user, submission.getMission().getRoom());
 
         return SubmissionDetailResponse.from(submission);
+    }
+
+    // 제출 영상·제출 현황은 그 방의 멤버만 볼 수 있다. (콜라주·앨범 조회와 같은 기준)
+    private void validateMember(User user, Room room) {
+        if (!roomMemberRepository.existsByUserAndRoom(user, room)) {
+            throw new CustomException(ErrorCode.ROOM_ACCESS_DENIED);
+        }
     }
 
     private User getUser() {
