@@ -22,6 +22,8 @@ public interface RoomMemberRepository extends JpaRepository<RoomMember, Long> {
 
     boolean existsByUserAndRoom(User user, Room room);
 
+    boolean existsByUser_IdAndRoom_Id(Long userId, Long roomId);
+
     int countByRoom(Room room);
 
     void deleteAllByRoom(Room room);
