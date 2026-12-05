@@ -487,6 +487,8 @@ public class RoomService {
     @Transactional
     public Long sendTestNotification(Long roomId) {
         Room room = getRoom(roomId);
+        // 방 전원에게 미션·푸시를 보내는 기능이라 방장만 허용한다. (방 수정·강퇴·삭제와 같은 기준)
+        validateOwner(getUser(), room);
 
         // 매 테스트마다 완전 랜덤 미션을 새로 생성 (튜토리얼 제외, 현재 사용 중인 활성 미션만)
         List<MissionTemplate> pool = missionTemplateRepository.findByActiveTrueAndDescriptionNot("튜토리얼");
