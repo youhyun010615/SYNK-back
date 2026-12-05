@@ -119,7 +119,7 @@ public class RoomController {
                 "방 목록 조회 성공"));
     }
 
-    // 임시 테스트용 - FCM 알림 수동 발송
+    // 임시 테스트용 - FCM 알림 수동 발송 (방장만 가능)
     @PostMapping("/{roomId}/test-notification")
     public ResponseEntity<ApiResponse<Long>> testNotification(@PathVariable Long roomId) {
         Long missionId = roomService.sendTestNotification(roomId);
