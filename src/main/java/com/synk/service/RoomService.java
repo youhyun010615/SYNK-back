@@ -48,7 +48,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.List;
-import java.util.UUID;
 
 @Slf4j
 @Service
@@ -75,7 +74,7 @@ public class RoomService {
     public CreateRoomResponse createRoom(CreateRoomRequest request) {
         User user = getUser();
 
-        String code = generateCode();
+        String code = RoomCodeGenerator.generateUnique(roomRepository::existsByCode);
 
         Room room = roomRepository.save(Room.builder()
                 .name(request.getName())
@@ -530,8 +529,5 @@ public class RoomService {
         return mission.getId();
     }
 
-    private String generateCode() {
-        return UUID.randomUUID().toString().replace("-", "").substring(0, 5).toUpperCase();
-    }
 }
 
