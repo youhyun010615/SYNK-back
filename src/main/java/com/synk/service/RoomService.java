@@ -69,6 +69,7 @@ public class RoomService {
     private final SynklogRepository synklogRepository;
     private final FcmService fcmService;
     private final SimpMessagingTemplate messagingTemplate;
+    private final JoinAttemptLimiter joinAttemptLimiter;
 
     @Transactional
     public CreateRoomResponse createRoom(CreateRoomRequest request) {
@@ -100,8 +101,13 @@ public class RoomService {
     public JoinRoomResponse joinRoom(JoinRoomRequest request) {
         User user = getUser();
 
+        // 초대 코드 반복 대입 방지: 틀린 시도만 횟수에 남긴다
+        if (!joinAttemptLimiter.tryAcquire(user.getId())) {
+            throw new CustomException(ErrorCode.TOO_MANY_JOIN_ATTEMPTS);
+        }
         Room room = roomRepository.findByCode(request.getCode())
                 .orElseThrow(() -> new CustomException(ErrorCode.INVALID_INVITE_CODE));
+        joinAttemptLimiter.release(user.getId());
 
         if (roomMemberRepository.existsByUserAndRoom(user, room)) {
             throw new CustomException(ErrorCode.ROOM_ALREADY_JOINED);
