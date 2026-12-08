@@ -16,6 +16,7 @@ public enum ErrorCode {
     // 인증
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "인증이 필요합니다."),
     INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "유효하지 않은 토큰입니다."),
+    SOCIAL_LOGIN_FAILED(HttpStatus.BAD_REQUEST, "소셜 로그인에 실패했어요. 다시 로그인해주세요."),
 
     // 유저
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 유저입니다."),
