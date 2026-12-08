@@ -197,7 +197,9 @@ public class ChatService {
         Room room = getRoom(roomId);
         validateMember(user, room);
 
+        // 주소의 방에 속한 메시지만 허용한다. (다른 방 메시지는 없는 메시지와 같게 응답해 존재 여부를 알리지 않는다)
         RoomChat chat = roomChatRepository.findById(messageId)
+                        .filter(c -> c.getRoom().getId().equals(roomId))
                         .orElseThrow(() -> new CustomException(ErrorCode.INVALID_REQUEST));
 
         chatReactionRepository.save(ChatReaction.builder()
