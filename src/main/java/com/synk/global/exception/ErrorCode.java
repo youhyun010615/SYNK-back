@@ -31,6 +31,9 @@ public enum ErrorCode {
     ROOM_BANNED(HttpStatus.CONFLICT, "강퇴된 방에는 재입장할 수 없습니다."),
     TOO_MANY_JOIN_ATTEMPTS(HttpStatus.TOO_MANY_REQUESTS, "초대 코드를 여러 번 잘못 입력했어요. 잠시 후(최대 10분) 다시 시도해주세요."),
 
+    // 채팅
+    CHAT_MESSAGE_INVALID(HttpStatus.BAD_REQUEST, "메시지는 1~2000자로 입력해주세요."),
+
     // 미션
     MISSION_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 미션입니다."),
     MISSION_EXPIRED(HttpStatus.BAD_REQUEST, "이미 종료된 미션입니다."),

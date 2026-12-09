@@ -26,6 +26,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ChatService {
 
+    static final int MAX_MESSAGE_LENGTH = 2000;
+    static final int MAX_EMOJI_LENGTH = 10;
+
     private final RoomRepository roomRepository;
     private final RoomMemberRepository roomMemberRepository;
     private final RoomChatRepository roomChatRepository;
@@ -77,6 +80,7 @@ public class ChatService {
         User user = getUser();
         Room room = getRoom(roomId);
         RoomMember member = getMember(user, room);
+        validateContent(request.getContent());
 
         RoomChat.MessageType messageType = request.getMessageType() != null
                 ? request.getMessageType()
@@ -139,6 +143,7 @@ public class ChatService {
                 .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
         Room room = getRoom(roomId);
         RoomMember member = getMember(user, room);
+        validateContent(request.getContent());
 
         RoomChat.MessageType messageType = request.getMessageType() != null
                 ? request.getMessageType()
@@ -196,6 +201,7 @@ public class ChatService {
         User user = getUser();
         Room room = getRoom(roomId);
         validateMember(user, room);
+        validateEmoji(request.getEmoji());
 
         // 주소의 방에 속한 메시지만 허용한다. (다른 방 메시지는 없는 메시지와 같게 응답해 존재 여부를 알리지 않는다)
         RoomChat chat = roomChatRepository.findById(messageId)
@@ -207,6 +213,20 @@ public class ChatService {
                 .user(user)
                 .emoji(request.getEmoji())
                 .build());
+    }
+
+    // 메시지는 비어 있지 않고 길이 제한 안이어야 한다. (DB NOT NULL 오류와 무제한 입력 방지)
+    private void validateContent(String content) {
+        if (content == null || content.isBlank() || content.length() > MAX_MESSAGE_LENGTH) {
+            throw new CustomException(ErrorCode.CHAT_MESSAGE_INVALID);
+        }
+    }
+
+    // 이모지는 비어 있지 않고 DB 컬럼 길이(varchar 10, 문자 단위) 안이어야 한다.
+    private void validateEmoji(String emoji) {
+        if (emoji == null || emoji.isBlank() || emoji.codePointCount(0, emoji.length()) > MAX_EMOJI_LENGTH) {
+            throw new CustomException(ErrorCode.INVALID_REQUEST);
+        }
     }
 
     private User getUser() {
