@@ -20,6 +20,7 @@ public enum ErrorCode {
 
     // 유저
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 유저입니다."),
+    INVALID_PROFILE_NAME(HttpStatus.BAD_REQUEST, "이름은 1~50자로 입력해주세요."),
 
     // 방
     ROOM_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 방입니다."),
