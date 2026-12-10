@@ -21,6 +21,9 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UserService {
 
+    private static final int MAX_NAME_LENGTH = 50;
+    private static final int MAX_IMAGE_URL_LENGTH = 1000; // users.profile_image 컬럼 길이
+
     private final UserRepository userRepository;
     private final UserFcmTokenRepository userFcmTokenRepository;
 
@@ -33,7 +36,33 @@ public class UserService {
     @Transactional
     public void updateProfile(UpdateProfileRequest request) {
         User user = getUser();
-        user.updateProfile(request.getName(), request.getProfileImage());
+        // 둘 다 검증한 뒤에 바꾼다. (하나라도 잘못되면 아무것도 바뀌지 않게)
+        String name = validatedName(request.getName());
+        String profileImage = validatedImageUrl(request.getProfileImage());
+        user.updateProfile(name, profileImage);
+    }
+
+    // null 은 "바꾸지 않음". 값을 보냈다면 공백을 지우고 1~50자여야 한다.
+    private static String validatedName(String name) {
+        if (name == null) {
+            return null;
+        }
+        String trimmed = name.strip();
+        if (trimmed.isEmpty() || trimmed.codePointCount(0, trimmed.length()) > MAX_NAME_LENGTH) {
+            throw new CustomException(ErrorCode.INVALID_PROFILE_NAME);
+        }
+        return trimmed;
+    }
+
+    // null 은 "바꾸지 않음". 다른 멤버 화면에 이미지 주소로 쓰이므로 https 주소만 받는다.
+    private static String validatedImageUrl(String url) {
+        if (url == null) {
+            return null;
+        }
+        if (!url.startsWith("https://") || url.length() > MAX_IMAGE_URL_LENGTH) {
+            throw new CustomException(ErrorCode.INVALID_REQUEST);
+        }
+        return url;
     }
 
     @Transactional
