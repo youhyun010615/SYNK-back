@@ -236,6 +236,9 @@ public class RoomService {
         User user = getUser();
         Room room = getRoom(roomId);
         validateOwner(user, room);
+        if (request.getMaxMembers() != null && request.getMaxMembers() < roomMemberRepository.countByRoom(room)) {
+            throw new CustomException(ErrorCode.ROOM_MAX_BELOW_MEMBERS);
+        }
         room.updateSettings(
                 request.getName(),
                 request.getThumbnail(),

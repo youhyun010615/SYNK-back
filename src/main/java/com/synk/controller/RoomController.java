@@ -58,7 +58,7 @@ public class RoomController {
     @PatchMapping("/{roomId}")
     public ResponseEntity<ApiResponse<RoomDetailResponse>> updateRoom(@PathVariable
                                                         Long roomId,
-                                                        @RequestBody
+                                                        @Valid @RequestBody
                                                         UpdateRoomRequest request) {
         RoomDetailResponse response = roomService.updateRoom(roomId, request);
         return ResponseEntity.ok(ApiResponse.success(response, "방 설정 수정 완료"));
