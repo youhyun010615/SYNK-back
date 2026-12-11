@@ -26,6 +26,7 @@ public enum ErrorCode {
     ROOM_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 방입니다."),
     ROOM_ALREADY_JOINED(HttpStatus.BAD_REQUEST, "이미 참여 중인 방입니다."),
     ROOM_FULL(HttpStatus.BAD_REQUEST, "방이 가득 찼습니다."),
+    ROOM_MAX_BELOW_MEMBERS(HttpStatus.BAD_REQUEST, "현재 인원보다 적게 설정할 수 없습니다."),
     ROOM_ACCESS_DENIED(HttpStatus.FORBIDDEN, "방 멤버가 아닙니다."),
     ROOM_OWNER_REQUIRED(HttpStatus.FORBIDDEN, "방장만 가능합니다."),
     INVALID_INVITE_CODE(HttpStatus.NOT_FOUND, "존재하지 않는 초대 코드입니다."),
