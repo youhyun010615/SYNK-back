@@ -69,6 +69,7 @@
 
 - [Lambda 배포 가이드](docs/lambda-deploy.md) — 콜라주·SYNKLOG Lambda 배포·검증·롤백
 - [푸시 알림 트러블슈팅](docs/push-notification-troubleshooting.md) — 알림이 안 올 때 원인 좁히는 순서
+- [서비스 중단 대응 가이드](docs/outage-runbook.md) — 서버·AWS 가 응답하지 않을 때 진단과 복구 후 점검
 - [미션 제한 시간 변경 가이드](docs/mission-duration-guide.md) — 5분을 바꿀 때 고칠 곳
 - [백엔드 HTTPS 도메인 적용](docs/https-domain-setup.md)
 - [MySQL → Supabase 마이그레이션](docs/mysql-to-supabase-migration.md)
