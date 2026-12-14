@@ -24,9 +24,9 @@ import boto3
 S3_BUCKET = os.environ.get("S3_BUCKET", "synk-videos")
 FFMPEG = "/opt/ffmpeg"
 FONT      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Korean.ttf")
-# 주의: NanumGothicBold.ttf 는 실제 폰트가 아니어서(HTML 파일이었고 저장소에서 제거함) 없는 파일이다. 굵은 글씨는 폴백 폰트로 대체된다.
-# 굵은 글씨가 필요하면 NanumGothic.ttc 를 index=1 로 쓴다. (docs/lambda-deploy.md 참고)
-FONT_BOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NanumGothicBold.ttf")
+# 굵은 글씨는 NanumGothic.ttc 의 Bold(index 1)를 쓴다. (ttc 는 0=Regular, 1=Bold, 2=ExtraBold)
+FONT_BOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NanumGothic.ttc")
+FONT_BOLD_INDEX = 1
 LOGO      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SYNK 로고.jpeg")
 
 # SYNK 브랜드 컬러
@@ -84,10 +84,11 @@ def _paste_logo_center(img, y_center: int, size: int = 220):
 
 def _load_font(size: int, bold: bool = False):
     from PIL import ImageFont
-    path = FONT_BOLD if bold else FONT
+    path, index = (FONT_BOLD, FONT_BOLD_INDEX) if bold else (FONT, 0)
     try:
-        return ImageFont.truetype(path, size)
+        return ImageFont.truetype(path, size, index=index)
     except Exception:
+        print(f"글꼴 로드 실패, 대체 글꼴 사용: {path}")
         try:
             return ImageFont.truetype(FONT, size)
         except Exception:
@@ -357,13 +358,7 @@ def make_caption_overlay_image(tmp: str, index: int, title: str) -> str:
     img  = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    try:
-        font = ImageFont.truetype(FONT_BOLD, 52)
-    except Exception:
-        try:
-            font = ImageFont.truetype(FONT, 52)
-        except Exception:
-            font = ImageFont.load_default()
+    font = _load_font(52, bold=True)
 
     bbox = draw.textbbox((0, 0), title, font=font)
     tw = bbox[2] - bbox[0]
