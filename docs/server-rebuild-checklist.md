@@ -39,7 +39,7 @@ DB 에는 옛 S3 주소가 저장돼 있다(`users.profile_image`, `rooms.thumbn
   - 실행 역할에 버킷의 `s3:GetObject`, `s3:PutObject` 와 로그 권한
   - `deploy.sh` 는 이미 있는 함수의 코드만 바꾸므로 **함수를 먼저 만든다.**
   - 콜라주 zip: `lambda_function.py`, `NanumGothic.ttc`, Pillow (`deploy.sh` 가 만든다)
-  - SYNKLOG zip: `synklog_function.py`, `Korean.ttf`, 로고, Pillow. 코드가 `NanumGothicBold.ttf` 도 참조하는데 저장소에는 없다(원래 파일이 글꼴이 아니었다). 없으면 보통 글꼴로 대체되어 굵은 글씨가 얇게 나온다. 굵게 쓰려면 `NanumGothic.ttc`(index 1)를 쓰도록 고친다.
+  - SYNKLOG zip: `synklog_function.py`, `Korean.ttf`, `NanumGothic.ttc`(굵은 글씨), 로고, Pillow
 - [ ] **EC2** (Ubuntu) + **Elastic IP**
   - 보안 그룹: 22, 80, 443
   - Docker 와 nginx 설치, 인증서 발급: [HTTPS 도메인 적용](https-domain-setup.md)

@@ -32,7 +32,7 @@
 
 실제 서버와 같은 코드를 로컬에서 돌려 보고 올린다. 합성 서버가 쓰는 ffmpeg 는 리눅스용 바이너리라 맥에서는 따로 설치한 ffmpeg 를 쓴다.
 
-1. `brew install ffmpeg`
+1. `brew install ffmpeg`, 글꼴 로딩 테스트: `python3 -m unittest discover -s lambda -p 'test_*.py'` (Pillow 필요)
 2. 핸들러를 직접 호출하는 작은 스크립트를 만든다. 외부와 닿는 부분만 바꿔서 실행한다.
    - `boto3` 는 가짜 모듈로 대체, S3 `download_file`/`upload_file` 는 로컬 파일 복사로 대체
    - 콜백(`send_callback` / `_callback`)은 출력만 하도록 대체
@@ -95,7 +95,7 @@ aws lambda update-function-code --function-name $FN --zip-file fileb://base.zip 
 
 ## 7. 주의사항
 
-- **`NanumGothicBold.ttf`, `NotoSansKR-Bold.otf` 는 폰트가 아니라 HTML 문서**(다운로드가 잘못 저장된 파일)여서 저장소에서 제거했다. 다만 이미 배포된 SYNKLOG zip 안에는 남아 있을 수 있으니 다음 배포 때 빼고, 새로 만들지 않는다. 굵은 글씨는 `NanumGothic.ttc` 의 index 1 (`ImageFont.truetype(path, size, index=1)`), 보통 글씨는 index 0 을 쓴다.
+- **`NanumGothicBold.ttf`, `NotoSansKR-Bold.otf` 는 폰트가 아니라 HTML 문서**(다운로드가 잘못 저장된 파일)여서 저장소에서 제거했다. 이미 배포된 SYNKLOG zip 안에는 남아 있을 수 있으니 다음 배포 때 뺀다. 굵은 글씨는 `NanumGothic.ttc` 의 index 1, 보통 글씨는 `Korean.ttf` 를 쓴다. **다음 SYNKLOG 배포 때는 zip 에 `NanumGothic.ttc` 를 꼭 추가한다.** (없으면 보통 글꼴로 대체되고 로그에 `글꼴 로드 실패` 가 찍힌다)
 - 로컬 ffmpeg 와 Lambda 레이어 ffmpeg 버전이 다르다. 로컬에서 성공해도 **배포 후 스모크 테스트를 꼭 한다.**
 - 콜라주 입력(제출 영상) 해상도는 FE 의 `getUserMedia` 설정에 달려 있다. 2026-11-14 부터 1280×720 으로 들어오고(그 이전은 640×480), 합성 로그의 `→ video[i] WxH` 줄로 확인할 수 있다.
 - 합성 시간은 해상도와 인원이 늘수록 늘어난다. 2026-11-13 ~ 20 사이 콜라주 합성은 약 13~24초 걸렸다. 제한 시간(콜라주 900초, SYNKLOG 600초)에는 여유가 크지만 큰 변경 뒤에는 `REPORT` 의 소요 시간을 확인한다.
