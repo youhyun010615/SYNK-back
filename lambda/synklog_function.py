@@ -23,8 +23,8 @@ import boto3
 
 S3_BUCKET = os.environ.get("S3_BUCKET", "synk-videos")
 FFMPEG = "/opt/ffmpeg"
-FONT      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Korean.ttf")
-# 굵은 글씨는 NanumGothic.ttc 의 Bold(index 1)를 쓴다. (ttc 는 0=Regular, 1=Bold, 2=ExtraBold)
+# 글꼴은 재배포가 가능한(OFL) 나눔고딕만 쓴다. ttc 는 0=Regular, 1=Bold, 2=ExtraBold
+FONT      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NanumGothic.ttc")
 FONT_BOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NanumGothic.ttc")
 FONT_BOLD_INDEX = 1
 LOGO      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SYNK 로고.jpeg")
