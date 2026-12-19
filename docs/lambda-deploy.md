@@ -18,7 +18,7 @@
 | 레이어 | `ffmpeg` (`/opt/ffmpeg`) | `ffmpeg` (`/opt/ffmpeg`) |
 | 호출 | 백엔드가 비동기 Invoke 후 콜백으로 결과 수신 | 백엔드가 Invoke 후 콜백으로 결과 수신 |
 
-공통 파일: 폰트(`NanumGothic.ttc`, `Korean.ttf`), 로고(`SYNK 로고.jpeg`), Pillow(배포 zip 안에 포함).
+공통 파일: 폰트(`NanumGothic.ttc` 하나만. 보통·굵은 글씨 모두 이 파일), 로고(`SYNK 로고.jpeg`), Pillow(배포 zip 안에 포함).
 
 ## 2. 저장소에 없는 것 (중요)
 
@@ -95,7 +95,7 @@ aws lambda update-function-code --function-name $FN --zip-file fileb://base.zip 
 
 ## 7. 주의사항
 
-- **`NanumGothicBold.ttf`, `NotoSansKR-Bold.otf` 는 폰트가 아니라 HTML 문서**(다운로드가 잘못 저장된 파일)여서 저장소에서 제거했다. 이미 배포된 SYNKLOG zip 안에는 남아 있을 수 있으니 다음 배포 때 뺀다. 굵은 글씨는 `NanumGothic.ttc` 의 index 1, 보통 글씨는 `Korean.ttf` 를 쓴다. **다음 SYNKLOG 배포 때는 zip 에 `NanumGothic.ttc` 를 꼭 추가한다.** (없으면 보통 글꼴로 대체되고 로그에 `글꼴 로드 실패` 가 찍힌다)
+- **`NanumGothicBold.ttf`, `NotoSansKR-Bold.otf` 는 폰트가 아니라 HTML 문서**(다운로드가 잘못 저장된 파일)여서 저장소에서 제거했다. 이미 배포된 SYNKLOG zip 안에는 남아 있을 수 있으니 다음 배포 때 뺀다. 글꼴은 재배포가 가능한 `NanumGothic.ttc` 만 쓴다. (보통 index 0, 굵게 index 1) 예전에 쓰던 `Korean.ttf` 는 애플 저작권 글꼴(AppleGothic)이라 저장소에서 제거했고, 이미 배포된 SYNKLOG zip 에는 남아 있을 수 있어 다음 배포 때 뺀다. **다음 SYNKLOG 배포 때는 zip 에 `NanumGothic.ttc` 를 꼭 추가한다.** (없으면 보통 글꼴로 대체되고 로그에 `글꼴 로드 실패` 가 찍힌다)
 - 로컬 ffmpeg 와 Lambda 레이어 ffmpeg 버전이 다르다. 로컬에서 성공해도 **배포 후 스모크 테스트를 꼭 한다.**
 - 콜라주 입력(제출 영상) 해상도는 FE 의 `getUserMedia` 설정에 달려 있다. 2026-11-14 부터 1280×720 으로 들어오고(그 이전은 640×480), 합성 로그의 `→ video[i] WxH` 줄로 확인할 수 있다.
 - 합성 시간은 해상도와 인원이 늘수록 늘어난다. 2026-11-13 ~ 20 사이 콜라주 합성은 약 13~24초 걸렸다. 제한 시간(콜라주 900초, SYNKLOG 600초)에는 여유가 크지만 큰 변경 뒤에는 `REPORT` 의 소요 시간을 확인한다.

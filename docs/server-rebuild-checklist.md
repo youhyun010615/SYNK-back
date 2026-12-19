@@ -20,7 +20,7 @@ AWS 계정을 복구하지 못해 **서버를 새로 만들어야 할 때** 필�
 
 | 대상 | 새 계정으로 옮길 때 |
 |---|---|
-| 코드, Lambda 소스, 글꼴 `NanumGothic.ttc`·`Korean.ttf`, 로고 | 저장소에 있음 |
+| 코드, Lambda 소스, 글꼴 `NanumGothic.ttc`, 로고 | 저장소에 있음 |
 | 회원·방·미션·채팅 데이터 | Supabase 에 있음 |
 | 업로드한 영상·이미지, 콜라주, SYNKLOG | **S3 에만 있음.** 옛 계정에서 꺼낼 수 없으면 사라진다 |
 
@@ -39,7 +39,7 @@ DB 에는 옛 S3 주소가 저장돼 있다(`users.profile_image`, `rooms.thumbn
   - 실행 역할에 버킷의 `s3:GetObject`, `s3:PutObject` 와 로그 권한
   - `deploy.sh` 는 이미 있는 함수의 코드만 바꾸므로 **함수를 먼저 만든다.**
   - 콜라주 zip: `lambda_function.py`, `NanumGothic.ttc`, Pillow (`deploy.sh` 가 만든다)
-  - SYNKLOG zip: `synklog_function.py`, `Korean.ttf`, `NanumGothic.ttc`(굵은 글씨), 로고, Pillow
+  - SYNKLOG zip: `synklog_function.py`, `NanumGothic.ttc`(보통·굵은 글씨), 로고, Pillow
 - [ ] **EC2** (Ubuntu) + **Elastic IP**
   - 보안 그룹: 22, 80, 443
   - Docker 와 nginx 설치, 인증서 발급: [HTTPS 도메인 적용](https-domain-setup.md)
